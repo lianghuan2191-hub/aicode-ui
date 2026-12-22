@@ -1,0 +1,11 @@
+{
+  "name": "qiguang-ui-aicode-plugin",
+  "version": "1.4.0",
+  "private": true,
+  "description": "AiCode interface design studio with offline references and optional workspace AI analysis using user-selected files and HTTPS material.",
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "npm run build && node --test tests/*.test.cjs",
+    "check": "node --check src/core.cjs && node --check src/main.cjs && node --check pages/assets/app.js && npm test"
+  }
+}

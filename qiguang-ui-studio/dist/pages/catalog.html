@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="/__aicode/theme.css">
+  <link rel="stylesheet" href="./assets/style.css">
+  <link rel="stylesheet" href="./assets/atlas.css">
+  <title>栖光 UI 工坊</title>
+</head>
+<body>
+  <main class="studio-shell">
+    <header class="hero">
+      <div class="brand-mark" aria-hidden="true">栖</div>
+      <div class="hero-copy">
+        <p class="eyebrow">QIGUANG · INTERFACE STUDIO</p>
+        <h1>把界面做得<br><span>清楚，也有光。</span></h1>
+        <p class="subtitle">原创设计方向与体验清单，离线可用。</p>
+      </div>
+      <div class="hero-orbit" aria-hidden="true"><i></i><b></b></div>
+    </header>
+
+    <nav class="tabs" aria-label="设计工作台视图">
+      <button class="tab" type="button" data-tab="recommend" aria-pressed="false">方向建议</button>
+      <button class="tab" type="button" data-tab="review" aria-pressed="false">体验审查</button>
+      <button class="tab is-active" type="button" data-tab="search" aria-pressed="true">知识检索</button>
+      <button class="tab" type="button" data-tab="atlas" aria-pressed="false">风格图鉴 <span class="atlas-count">34</span></button>
+      <button class="tab" type="button" data-tab="workspace-ai" aria-pressed="false">工作区 AI</button>
+    </nav>
+
+    <section class="mode-guide" aria-live="polite" aria-atomic="true">
+      <h2 id="mode-guide-title">知识检索适合查具体设计资料</h2>
+      <p id="mode-guide-copy">输入关键词查配色、字体、布局、动效或技术实践；相关度只是排序参考。</p>
+      <p class="mode-guide-map">新页面选「方向建议」 · 已有界面选「体验审查」 · 想看风格例子选「风格图鉴」 · 读取项目并询问 AI 选「工作区 AI」</p>
+    </section>
+
+    <section class="workspace">
+      <div class="input-panel">
+        <label class="field-label" id="query-label" for="query">你想查什么设计资料？</label>
+        <textarea id="query" rows="3" maxlength="1200" aria-describedby="query-hint query-error" aria-invalid="false" placeholder="例如：表单错误提示、移动端导航或温和可信的配色"></textarea>
+        <p class="field-hint" id="query-hint">写关键词即可；「检索领域」可保持自动判断。</p>
+        <p class="field-error" id="query-error" role="alert" hidden></p>
+        <div class="field-row">
+          <label class="field compact-field"><span id="stack-label">技术栈（可选）</span>
+            <select id="stack">
+              <option value="">不限</option><option value="web">Web</option><option value="react">React</option>
+              <option value="vue">Vue</option><option value="react-native">React Native</option>
+              <option value="flutter">Flutter</option><option value="android-native">Android 原生</option><option value="desktop">桌面应用</option><option value="ios">iOS</option><option value="mobile">移动端</option>
+            </select>
+          </label>
+          <label class="field compact-field" id="domain-field">检索领域
+            <select id="domain">
+              <option value="auto">自动判断</option><option value="style">原创风格笔记</option><option value="style-atlas">精选风格图鉴</option><option value="palette">配色</option>
+              <option value="typography">字体</option><option value="layout">结构</option><option value="ux">体验规则</option>
+              <option value="chart">图表</option><option value="motion">动效</option><option value="stack">技术实践</option>
+            </select>
+          </label>
+          <label class="field compact-field atlas-control" hidden>风格分类
+            <select id="style-family"><option value="全部">全部分类</option></select>
+          </label>
+          <label class="field compact-field atlas-control" hidden>排序
+            <select id="style-sort"><option value="relevance">相关度</option><option value="name">名称</option><option value="complexity">复杂度</option></select>
+          </label>
+        </div>
+        <div class="dials" aria-label="设计偏好">
+          <p class="dial-hint">这些是可选偏好；不确定时保留默认值即可。</p>
+          <label>变化幅度 <output id="variance-value">5/10</output><input id="variance" type="range" min="1" max="10" value="5" aria-label="视觉变化幅度" aria-valuetext="5，平衡"></label>
+          <label>动效强度 <output id="motion-value">4/10</output><input id="motion" type="range" min="1" max="10" value="4" aria-label="界面动效强度" aria-valuetext="4，轻柔"></label>
+          <label>信息密度 <output id="density-value">5/10</output><input id="density" type="range" min="1" max="10" value="5" aria-label="页面信息密度" aria-valuetext="5，舒展"></label>
+        </div>
+        <section class="workspace-ai-options" id="workspace-ai-options" aria-label="工作区文件与联网参考" hidden>
+          <label class="field" for="workspace-files">要让 AI 阅读的工作区文件（可选）</label>
+          <textarea id="workspace-files" rows="3" maxlength="2400" placeholder="每行一个相对路径，例如：README.md、src/main.cjs"></textarea>
+          <button class="secondary-button" id="list-workspace-files" type="button">查看当前工作区根目录文件</button>
+          <p class="field-hint">只读取你填写的文件，最多 8 个；不会读取 AiCode 应用私有源码或其他工作区。</p>
+          <pre class="workspace-file-list" id="workspace-file-list" role="status" aria-live="polite" hidden></pre>
+          <label class="field" for="reference-url">联网参考网页（可选，仅 HTTPS）</label>
+          <input id="reference-url" type="url" maxlength="4096" placeholder="https://example.com/docs">
+          <p class="field-hint">只请求你填写的单个网页，不会自动搜索互联网；页面摘录会与任务及选中文件一并发给当前工作区 AI。</p>
+          <p class="field-hint">AI 会在新聊天中以规划模式回复，不会由插件直接修改文件。你可在聊天中继续确认或提出修改要求。</p>
+          <button class="secondary-button" id="install-ui-library" type="button">安装完整 UI/UX 库到当前工作区</button>
+          <p class="field-hint">会安装为当前工作区的项目级 AI 技能及本地资料；已有同名目录时不会覆盖。安装后请新开聊天让 AI 加载技能。</p>
+          <p class="workspace-install-status" id="workspace-install-status" role="status" aria-live="polite"></p>
+        </section>
+        <button class="primary-button" id="run" type="button" aria-describedby="operation-status"><span>检索设计条目</span><span aria-hidden="true">↗</span></button>
+        <p class="privacy-note" id="privacy-note">知识检索在本地完成，不会上传。</p>
+        <p class="sr-only" id="operation-status" role="status" aria-live="polite"></p>
+      </div>
+
+      <section class="result-panel" aria-busy="false">
+        <p class="request-status" id="request-status" role="status" aria-live="polite" hidden></p>
+        <div class="result-placeholder" id="result-placeholder">
+          <div class="placeholder-glyph" aria-hidden="true">✳</div>
+          <h2>从一个具体问题开始</h2>
+          <p>描述你的用户、任务与界面类型，工坊会给出可讨论的设计起点。</p>
+          <div class="chips" aria-label="设计方向示例"><button type="button" class="chip">患者预约工作台</button><button type="button" class="chip">旅行路线规划</button><button type="button" class="chip">高密度数据看板</button></div>
+          <p class="example-hint">点击示例会切换到「方向建议」并填入描述；再点生成按钮开始整理。</p>
+        </div>
+        <div class="result-content" id="result-content" role="region" tabindex="-1" aria-label="生成的设计结果" hidden></div>
+        <section class="result-actions" id="result-actions" aria-label="保存或导出方案" hidden>
+          <div class="result-actions-copy"><strong>保存或分享结果</strong><p>保存到当前工作区，或分享 Markdown。</p><details class="export-help"><summary>保存位置和分享方式</summary><p>保存会在当前工作区的 <code>qiguang-projects</code> 下新建方案文件夹，包含 README.md 与 plan.json；不会创建新工作区或代码项目。分享会打开系统分享面板；不可用时复制到剪贴板。要使用单独工作区，请先在 AiCode 工作区面板新建或添加文件夹。</p></details></div>
+          <div class="result-actions-buttons">
+            <button class="secondary-button" type="button" data-action="save">保存到当前工作区</button>
+            <button class="secondary-button" type="button" data-action="share">分享 Markdown</button>
+          </div>
+          <p class="action-status" id="action-status" role="status" aria-live="polite"></p>
+        </section>
+      </section>
+    </section>
+
+    <footer><span>原创离线目录</span><span>方向是起点，验证让它成立。</span></footer>
+  </main>
+  <script src="/__aicode/aicode.js"></script>
+  <script src="./assets/app.js"></script>
+</body>
+</html>

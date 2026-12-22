@@ -1,0 +1,8 @@
+{
+  "type": "object",
+  "properties": {
+    "ids": {"type": "array", "items": {"type": "string"}, "minItems": 2, "maxItems": 3, "uniqueItems": true, "description": "要比较的 2–3 个精选风格 ID。"}
+  },
+  "required": ["ids"],
+  "additionalProperties": false
+}

@@ -1,0 +1,112 @@
+{
+  "manifestVersion": 1,
+  "id": "lianghuan2191-hub.qiguang-ui",
+  "name": {
+    "default": "Qiguang Interface Studio",
+    "zh-CN": "栖光 UI 工坊"
+  },
+  "version": "1.4.0",
+  "publisher": "lianghuan2191-hub",
+  "repository": "https://github.com/lianghuan2191-hub/aicode-ui",
+  "description": {
+    "default": "An AiCode interface studio with offline design references, a curated style atlas, review checklists and optional current-workspace AI analysis of user-selected files and HTTPS references.",
+    "zh-CN": "面向 AiCode 的界面设计工坊：提供离线设计方向、知识检索和风格图鉴，也可读取当前工作区中用户指定的文件、引用单个 HTTPS 网页并发送给工作区 AI。体验审查只生成待人工核对清单。"
+  },
+  "license": "LicenseRef-Proprietary",
+  "icon": "dist/icons/qiguang-ui-256.png",
+  "engines": {
+    "pluginApi": "^1.0.0"
+  },
+  "runtime": {
+    "type": "javascript",
+    "entry": "dist/main.cjs"
+  },
+  "contributes": {
+    "skills": [
+      {
+        "id": "interface-design",
+        "file": "skills/interface-design/SKILL.md"
+      }
+    ],
+    "tools": [
+      {
+        "id": "style_atlas",
+        "title": {
+          "default": "Curated style atlas",
+          "zh-CN": "精选风格图鉴"
+        },
+        "description": {
+          "default": "Browse, filter and compare a curated set of interface styles with accessible Qiguang palette previews, platform fit, suitable/avoid contexts and explicit source attribution.",
+          "zh-CN": "浏览、筛选并比较精选界面风格；查看适用场景、注意事项、实现复杂度、无障碍风险和栖光配色预览。包含 MIT 授权来源说明。"
+        },
+        "inputSchema": "schemas/style-atlas.input.json",
+        "handler": "tools.style_atlas"
+      },
+      {
+        "id": "style_compare",
+        "title": {
+          "default": "Compare interface styles",
+          "zh-CN": "对比界面风格"
+        },
+        "description": {
+          "default": "Compare 2–3 styles from the licensed, curated atlas across intent, fit, risks, mobile support and implementation complexity. Uses Qiguang preview palettes.",
+          "zh-CN": "对比 2–3 种精选风格的方向、适用/避免场景、风险、移动适配和复杂度；预览配色采用栖光自有色板。"
+        },
+        "inputSchema": "schemas/style-compare.input.json",
+        "handler": "tools.style_compare"
+      },
+      {
+        "id": "recommend",
+        "title": {
+          "default": "Interface direction",
+          "zh-CN": "界面方向建议"
+        },
+        "description": {
+          "default": "Create a focused visual direction from the plugin's original offline design catalog, with palette contrast data, typography, layout, implementation notes and adjustable design dials.",
+          "zh-CN": "基于插件原创离线设计库生成界面方向，包含风格、配色与实际对比度、字体、页面结构、实现提示和设计旋钮。用于新页面或新项目。"
+        },
+        "inputSchema": "schemas/recommend.input.json",
+        "handler": "tools.recommend"
+      },
+      {
+        "id": "review",
+        "title": {
+          "default": "UI review checklist",
+          "zh-CN": "UI/UX 审查清单"
+        },
+        "description": {
+          "default": "Rank relevant checks from the original offline UI/UX rule set by severity and platform. This produces review prompts, not an automatic claim that source code was inspected.",
+          "zh-CN": "按目标平台与严重度，从原创离线 UI/UX 规则中整理相关检查项。输出审查清单，不会冒称已自动检查源码。"
+        },
+        "inputSchema": "schemas/review.input.json",
+        "handler": "tools.review"
+      },
+      {
+        "id": "search",
+        "title": {
+          "default": "Interface design search",
+          "zh-CN": "界面设计检索"
+        },
+        "description": {
+          "default": "Search original design notes or a curated, attributed MIT-licensed style atlas, plus palettes, typography, layout, UX, charts, motion and stacks. Fully offline.",
+          "zh-CN": "检索原创设计笔记，或搜索带 MIT 来源署名的精选风格图鉴；也支持配色、字体、布局、UX、图表、动效与技术栈。离线可用。"
+        },
+        "inputSchema": "schemas/search.input.json",
+        "handler": "tools.search"
+      }
+    ],
+    "configPage": "dist/pages/catalog.html",
+    "uiEntries": [
+      {
+        "id": "catalog",
+        "title": {
+          "default": "Qiguang UI Studio",
+          "zh-CN": "栖光 UI 工坊"
+        },
+        "slot": "drawer.footer",
+        "page": "dist/pages/catalog.html",
+        "icon": "book"
+      }
+    ]
+  }
+}

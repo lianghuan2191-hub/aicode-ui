@@ -1,0 +1,10 @@
+{
+  "type": "object",
+  "properties": {
+    "query": {"type": "string", "description": "可选关键词；搜索风格名、使用场景与实现提示。留空时列出精选项。", "maxLength": 300},
+    "family": {"type": "string", "description": "可选分类：全部、通用视觉、数据可视化、移动应用、系统设计、内容阅读。"},
+    "sort": {"type": "string", "enum": ["relevance", "name", "complexity"], "description": "结果排序方式。"},
+    "limit": {"type": "integer", "minimum": 1, "maximum": 40, "description": "最多返回的风格数量。"}
+  },
+  "additionalProperties": false
+}
